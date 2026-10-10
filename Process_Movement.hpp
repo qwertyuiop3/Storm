@@ -17,7 +17,7 @@ void __thiscall Redirected_Process_Movement(void* Unknown_Parameter, void* Playe
 	{
 		using Get_Ability_Type = void*(__thiscall*)(void* Entity);
 
-		void* Ability = Get_Ability_Type((unsigned __int32)Client_Module + 2438560)(Player);
+		void* Ability = Get_Ability_Type((unsigned __int32)Client_Module + 2438752)(Player);
 
 		if (Ability != nullptr)
 		{

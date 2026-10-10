@@ -312,11 +312,11 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 			using Set_Host_Type = void(__thiscall*)(void* Move_Helper, void* Player);
 
-			Set_Host_Type((unsigned __int32)Client_Module + 1331216)((void*)((unsigned __int32)Client_Module + 7174888), Local_Player);
+			Set_Host_Type((unsigned __int32)Client_Module + 1331344)((void*)((unsigned __int32)Client_Module + 7174888), Local_Player);
 
 			Redirected_Run_Command(Prediction, Local_Player, Command, (void*)((unsigned __int32)Client_Module + 7174888));
 
-			Set_Host_Type((unsigned __int32)Client_Module + 1331216)((void*)((unsigned __int32)Client_Module + 7174888), nullptr);
+			Set_Host_Type((unsigned __int32)Client_Module + 1331344)((void*)((unsigned __int32)Client_Module + 7174888), nullptr);
 
 			*(__int8*)((unsigned __int32)Prediction + 8) = 0;
 
@@ -328,7 +328,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 				{
 					using Can_Attack_Type = __int8(__thiscall*)(void* Player);
 
-					if (Can_Attack_Type((unsigned __int32)Client_Module + 2541696)(Local_Player) == 1)
+					if (Can_Attack_Type((unsigned __int32)Client_Module + 2541920)(Local_Player) == 1)
 					{
 						using Get_Weapon_Type = void*(__thiscall*)(void* Entity);
 
@@ -448,7 +448,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 													(__int8)(Identifier == 270 ? *(void**)((unsigned __int32)Entity + 8040) == *(void**)((unsigned __int32)Local_Player + 376) : 0),
 
-													__builtin_powf(Local_Origin[0] - Entity_Origin[0], 2.f) + __builtin_powf(Local_Origin[1] - Entity_Origin[1], 2.f) + __builtin_powf(Local_Origin[2] - Entity_Origin[2], 2.f),
+													__builtin_fabsf(Local_Origin[0] - Entity_Origin[0]) + __builtin_fabsf(Local_Origin[1] - Entity_Origin[1]) + __builtin_fabsf(Local_Origin[2] - Entity_Origin[2]),
 
 													(__int32)(Time / Global_Variables->Interval_Per_Tick + 0.5f)
 												};
@@ -621,7 +621,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 															Perform_Trace_Damage = 0.f;
 
-															Perform_Shove_Trace((unsigned __int32)Client_Module + 3220512)(Weapon, Direction);
+															Perform_Shove_Trace((unsigned __int32)Client_Module + 3220704)(Weapon, Direction);
 
 															Perform_Trace_Target = nullptr;
 
@@ -752,7 +752,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 										{
 											using Update_Spread_Type = void(__thiscall*)(void* Weapon);
 
-											Update_Spread_Type((unsigned __int32)Client_Module + 3197648)(Weapon);
+											Update_Spread_Type((unsigned __int32)Client_Module + 3197856)(Weapon);
 										}
 
 										Target_Number = 0;
@@ -800,7 +800,7 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 														using Get_Weapon_Identifier_Type = __int32(__thiscall**)(void* Weapon);
 
-														Fire_Bullet_Type((unsigned __int32)Client_Module + 3103776)(Local_Player, Eye_Position[0], Eye_Position[1], Eye_Position[2], Angles, (*Get_Weapon_Identifier_Type(*(unsigned __int32*)Weapon + 1532))(Weapon), nullptr);
+														Fire_Bullet_Type((unsigned __int32)Client_Module + 3103968)(Local_Player, Eye_Position[0], Eye_Position[1], Eye_Position[2], Angles, (*Get_Weapon_Identifier_Type(*(unsigned __int32*)Weapon + 1532))(Weapon), nullptr);
 
 														*(__int32*)((unsigned __int32)Client_Module + 8175392) = 1;
 
@@ -932,9 +932,9 @@ void __thiscall Redirected_Copy_Command(void* Unknown_Parameter, Command_Structu
 
 											float* Recoil = (float*)((unsigned __int32)Local_Player + 4612);
 
-											Command->Angles[0] -= Random_Type((unsigned __int32)Client_Module + 1756592)((char*)"CTerrorGun::FireBullet HorizSpread", -Maximum_Spread, Maximum_Spread, nullptr) + Pellet_Offset[0] + Recoil[0];
+											Command->Angles[0] -= Random_Type((unsigned __int32)Client_Module + 1756720)((char*)"CTerrorGun::FireBullet HorizSpread", -Maximum_Spread, Maximum_Spread, nullptr) + Pellet_Offset[0] + Recoil[0];
 
-											Command->Angles[1] -= Random_Type((unsigned __int32)Client_Module + 1756592)((char*)"CTerrorGun::FireBullet VertSpread", -Maximum_Spread, Maximum_Spread, nullptr) + Pellet_Offset[1] + Recoil[1];
+											Command->Angles[1] -= Random_Type((unsigned __int32)Client_Module + 1756720)((char*)"CTerrorGun::FireBullet VertSpread", -Maximum_Spread, Maximum_Spread, nullptr) + Pellet_Offset[1] + Recoil[1];
 
 											Command->Angles[2] -= Recoil[2];
 										}

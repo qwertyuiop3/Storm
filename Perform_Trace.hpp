@@ -13,14 +13,14 @@ float Vector_Normalize(float* Vector)
 {
 	using Vector_Normalize_Type = float(__thiscall*)(float* Vector);
 
-	return Vector_Normalize_Type((unsigned __int32)Client_Module + 3536192)(Vector);
+	return Vector_Normalize_Type((unsigned __int32)Client_Module + 3536464)(Vector);
 };
 
 void Angle_Vectors(float* Angles, float* Forward, float* Right, float* Up)
 {
 	using Angle_Vectors_Type = void(__cdecl*)(float* Angles, float* Forward, float* Right, float* Up);
 
-	Angle_Vectors_Type((unsigned __int32)Client_Module + 3539392)(Angles, Forward, Right, Up);
+	Angle_Vectors_Type((unsigned __int32)Client_Module + 3539664)(Angles, Forward, Right, Up);
 };
 
 void __thiscall Perform_Trace(void* Stack)
@@ -52,7 +52,7 @@ void __thiscall Perform_Trace(void* Stack)
 
 		if (Interface_Aim_Intersection.Integer == 0)
 		{
-			if (Group != 1)
+			if (Group != 1 * (Entity_Identifier != 13))
 			{
 				return;
 			}
@@ -82,7 +82,7 @@ void __thiscall Perform_Trace(void* Stack)
 
 				float Damage;
 
-				static void* Calculate_Damage = (void*)((unsigned __int32)GetModuleHandleW(L"server.dll") + 3950592);
+				static void* Calculate_Damage = (void*)((unsigned __int32)GetModuleHandleW(L"server.dll") + 3950816);
 				{
 					asm("movl %0, %%esi" : : "m"(Weapon_Data) : "esi");
 					asm("subl $16, %esp");
@@ -108,7 +108,7 @@ void __thiscall Perform_Trace(void* Stack)
 
 					static float Multipliers[3] = { 0.8f, 0.7f, 0.6f };
 
-					Damage *= Multipliers[Get_Difficulty_Type((unsigned __int32)Client_Module + 2650448)()];
+					Damage *= Multipliers[Get_Difficulty_Type((unsigned __int32)Client_Module + 2650656)()];
 				};
 
 				char* Mode = *(char**)((unsigned __int32)Client_Module + 8145092);
@@ -134,11 +134,11 @@ void __thiscall Perform_Trace(void* Stack)
 
 							float Bounds[3];
 
-							Get_Bounds_Type((unsigned __int32)Client_Module + 878608)((void*)((unsigned __int32)Entity + 540), Get_Center(Local_Player), Bounds);
+							Get_Bounds_Type((unsigned __int32)Client_Module + 878640)((void*)((unsigned __int32)Entity + 540), Get_Center(Local_Player), Bounds);
 
 							using Calculate_Distance_Type = float(__thiscall*)(void* Collision, float* Bounds);
 
-							float Distance = Calculate_Distance_Type((unsigned __int32)Client_Module + 878688)((void*)((unsigned __int32)Local_Player + 540), Bounds);
+							float Distance = Calculate_Distance_Type((unsigned __int32)Client_Module + 878720)((void*)((unsigned __int32)Local_Player + 540), Bounds);
 
 							if (Distance < 100.f)
 							{

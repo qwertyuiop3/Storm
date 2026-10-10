@@ -45,7 +45,7 @@ void Redirected_Draw_Crosshair()
 
 	__int32 Screen_Height;
 
-	Get_Screen_Size_Type((unsigned __int32)Client_Module + 1780352)(&Screen_Width, &Screen_Height);
+	Get_Screen_Size_Type((unsigned __int32)Client_Module + 1780496)(&Screen_Width, &Screen_Height);
 
 	Screen_Width /= 2;
 
@@ -67,5 +67,5 @@ void Redirected_Draw_Crosshair()
 
 	using Get_Display_Type = void*(__cdecl*)();
 
-	*(__int32*)((unsigned __int32)Get_Display_Type((unsigned __int32)Client_Module + 2930128)() + 400) = 0;
+	*(__int32*)((unsigned __int32)Get_Display_Type((unsigned __int32)Client_Module + 2930336)() + 400) = 0;
 }

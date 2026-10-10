@@ -2,7 +2,7 @@ void __thiscall Redirected_Paint(void* Panel)
 {
 	using Set_Order_Type = void(__thiscall*)(void* Panel, __int32 Order);
 
-	Set_Order_Type((unsigned __int32)Client_Module + 4082160)(Panel, -1);
+	Set_Order_Type((unsigned __int32)Client_Module + 4082336)(Panel, -1);
 
 	__int32 Entity_Number = 1;
 
@@ -36,7 +36,7 @@ void __thiscall Redirected_Paint(void* Panel)
 
 						0,
 
-						__builtin_powf(Local_Origin[0] - Entity_Origin[0], 2.f) + __builtin_powf(Local_Origin[1] - Entity_Origin[1], 2.f) + __builtin_powf(Local_Origin[2] - Entity_Origin[2], 2.f)
+						__builtin_fabsf(Local_Origin[0] - Entity_Origin[0]) + __builtin_fabsf(Local_Origin[1] - Entity_Origin[1]) + __builtin_fabsf(Local_Origin[2] - Entity_Origin[2])
 					};
 
 					if (Identifier >= 0)
@@ -45,7 +45,7 @@ void __thiscall Redirected_Paint(void* Panel)
 					}
 					else
 					{
-						if (Target.Distance <= __builtin_powf(Interface_Equipment_Distance.Floating_Point, 2.f))
+						if (Target.Distance <= Interface_Equipment_Distance.Floating_Point)
 						{
 							Sorted_Target_List.push_back(Target);
 						}
@@ -139,7 +139,7 @@ void __thiscall Redirected_Paint(void* Panel)
 
 									float Screen[3];
 
-									if (Screen_Transform_Type((unsigned __int32)Client_Module + 1841648)(Hitbox_Vertices[Vertex_Number], Screen) == 0)
+									if (Screen_Transform_Type((unsigned __int32)Client_Module + 1841776)(Hitbox_Vertices[Vertex_Number], Screen) == 0)
 									{
 										using Get_Screen_Size_Type = __int32(__cdecl*)();
 
@@ -312,7 +312,7 @@ void __thiscall Redirected_Paint(void* Panel)
 
 						Write_Character = Text[0];
 
-						Draw_Text_Type((unsigned __int32)Engine_Module + 2219008)(Font, 0, 0, 0, 0, 0, 0, Text);
+						Draw_Text_Type((unsigned __int32)Engine_Module + 2219376)(Font, 0, 0, 0, 0, 0, 0, Text);
 
 						Write_Character = 0;
 
@@ -370,11 +370,11 @@ void __thiscall Redirected_Paint(void* Panel)
 
 						if (Ghost == 0)
 						{
-							Draw_Text_Type((unsigned __int32)Engine_Module + 2219008)(Font, Bounds[1] + 7 + Offset_X - Character_Bounds[0], Bounds[2] + Offset_Y, Paint_Data->Color[0], Paint_Data->Color[1], Paint_Data->Color[2], 255, Text);
+							Draw_Text_Type((unsigned __int32)Engine_Module + 2219376)(Font, Bounds[1] + 7 + Offset_X - Character_Bounds[0], Bounds[2] + Offset_Y, Paint_Data->Color[0], Paint_Data->Color[1], Paint_Data->Color[2], 255, Text);
 						}
 						else
 						{
-							Draw_Text_Type((unsigned __int32)Engine_Module + 2219008)(Font, Bounds[1] + 7 + Offset_X - Character_Bounds[0], Bounds[2] + Offset_Y, 128, 128, 128, 255, Text);
+							Draw_Text_Type((unsigned __int32)Engine_Module + 2219376)(Font, Bounds[1] + 7 + Offset_X - Character_Bounds[0], Bounds[2] + Offset_Y, 128, 128, 128, 255, Text);
 						}
 
 						Offset_X += Character_Bounds[1] + 1;
