@@ -139,14 +139,11 @@ __int32 __stdcall DllMain(HMODULE This_Module, unsigned __int32 Call_Reason, voi
 
 				Engine_Module = GetModuleHandleW(L"engine.dll");
 
-				_putws(L"[ + ] Delimit Interface");
-				{
-					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int32)Engine_Module + 1423253), 1, 235);
-				}
-
 				_putws(L"[ + ] Extend Interface");
 				{
 					Implement_Extended_Interface();
+
+					Byte_Manager::Set_Bytes(0, (void*)((unsigned __int32)Engine_Module + 1423253), 1, 235);
 				}
 
 				Client_Module = GetModuleHandleW(L"client.dll");

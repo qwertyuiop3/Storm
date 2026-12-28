@@ -52,7 +52,7 @@ void __thiscall Perform_Trace(void* Stack)
 
 		if (Interface_Aim_Intersection.Integer == 0)
 		{
-			if (Group != 1 * (Entity_Identifier != 13))
+			if (Group != 1 * (Identifier != 13))
 			{
 				return;
 			}
